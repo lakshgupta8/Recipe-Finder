@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-teal: #074f57;
+  --color-cerulean: #077187;
+  --color-muted-teal: #74a57f;
+  --color-celadon: #9ece9a;
+  --color-desert-sand: #e4c5af;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
