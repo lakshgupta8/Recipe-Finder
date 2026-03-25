@@ -1,20 +1,43 @@
-import { type FC, useEffect } from "react";
+import { type FC, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Clock, Star, Users, ChefHat, Check } from "lucide-react";
-import { useRecipeDetail } from "../hooks/useRecipes";
+import { ArrowLeft, Clock, Star, Users, ChefHat, Check, ExternalLink, Play } from "lucide-react";
+import { useRecipeDetail, useRandomMeal } from "../hooks/useRecipes";
 import LoadingSpinner from "../components/LoadingSpinner";
 
 const RecipeDetailPage: FC = () => {
   const { id } = useParams<{ id: string }>();
-  const recipeId = Number(id ?? 0);
-  const { recipe, loading, error, fetchById } = useRecipeDetail();
+  const isRandom = id === "random";
+  const recipeId = isRandom ? 0 : Number(id ?? 0);
+
+  const detail = useRecipeDetail();
+  const random = useRandomMeal();
+
+  const recipe = isRandom ? random.recipe : detail.recipe;
+  const loading = isRandom ? random.loading : detail.loading;
+  const error = detail.error;
+
+  const [checkedIngredients, setCheckedIngredients] = useState<Record<number, boolean>>({});
+  const [lastRecipeName, setLastRecipeName] = useState<string | null>(null);
+
+  // Reset checked ingredients when the recipe changes
+  if (recipe && recipe.name !== lastRecipeName) {
+    setCheckedIngredients({});
+    setLastRecipeName(recipe.name);
+  }
+
+  const toggleIngredient = (index: number) => {
+    setCheckedIngredients(prev => ({
+      ...prev,
+      [index]: !prev[index]
+    }));
+  };
 
   useEffect(() => {
-    if (recipeId > 0) {
-      fetchById(recipeId);
+    if (!isRandom && recipeId > 0) {
+      detail.fetchById(recipeId);
     }
-  }, [recipeId, fetchById]);
+  }, [recipeId, isRandom]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loading) {
     return <LoadingSpinner message="Curating your view..." />;
@@ -68,6 +91,9 @@ const RecipeDetailPage: FC = () => {
           <div className="flex flex-wrap gap-2 mb-6">
             <span className="bg-surface-container-highest px-3 py-1 rounded-full font-bold text-[10px] text-primary uppercase tracking-widest">{recipe.cuisine}</span>
             <span className="bg-surface-container-highest px-3 py-1 rounded-full font-bold text-[10px] text-primary uppercase tracking-widest">{recipe.mealType.join(', ')}</span>
+            {recipe.tags.map((tag) => (
+              <span key={tag} className="bg-surface-container-highest px-3 py-1 rounded-full font-bold text-[10px] text-on-surface-variant uppercase tracking-widest">{tag}</span>
+            ))}
           </div>
           <h2 className="mb-4 font-serif font-bold text-primary text-4xl md:text-6xl leading-tight">{recipe.name}</h2>
           <div className="flex items-center gap-4 mb-8">
@@ -77,6 +103,20 @@ const RecipeDetailPage: FC = () => {
             <span className="drop-shadow-sm font-medium text-on-surface-variant text-sm">
               {recipe.rating.toFixed(1)} ({recipe.reviewCount} Reviews)
             </span>
+          </div>
+
+          {/* External Links */}
+          <div className="flex flex-wrap gap-3 mb-8">
+            {recipe.youtubeUrl && (
+              <a href={recipe.youtubeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-red-600/10 hover:bg-red-600/20 px-4 py-2 rounded-full font-bold text-red-600 text-xs transition-colors">
+                <Play size={14} /> Watch Tutorial
+              </a>
+            )}
+            {recipe.sourceUrl && (
+              <a href={recipe.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary/10 hover:bg-primary/20 px-4 py-2 rounded-full font-bold text-primary text-xs transition-colors">
+                <ExternalLink size={14} /> Original Source
+              </a>
+            )}
           </div>
 
           {/* Metadata Row */}
@@ -121,12 +161,40 @@ const RecipeDetailPage: FC = () => {
               <span className="bg-outline-variant/20 h-px grow"></span>
             </h3>
             <ul className="space-y-4">
-              {recipe.ingredients.map((ing, i) => (
-                <li key={i} className="group flex items-center gap-4 bg-surface-container-low hover:bg-surface-container-highest p-4 rounded-xl transition-colors cursor-pointer">
-                  <div className="flex justify-center items-center bg-surface-container-lowest border-2 border-primary/20 rounded-md w-6 h-6 group-active:scale-90 transition-transform">
-                    <Check className="text-primary text-sm scale-0 group-hover:scale-100 transition-transform" size={14} />
+              {recipe.ingredientNames.map((name, i) => (
+                <li
+                  key={i}
+                  onClick={() => toggleIngredient(i)}
+                  className={`group flex items-center gap-4 p-4 rounded-xl transition-all cursor-pointer border ${
+                    checkedIngredients[i] 
+                      ? "bg-surface-container-highest border-primary/20 opacity-60" 
+                      : "bg-surface-container-low border-transparent hover:bg-surface-container-highest"
+                  }`}
+                >
+                  <img
+                    src={`https://www.themealdb.com/images/ingredients/${name}-Small.png`}
+                    alt={name}
+                    className={`bg-white rounded-full w-10 h-10 object-contain transition-transform ${checkedIngredients[i] ? "grayscale opacity-50" : ""}`}
+                  />
+                  <div className="flex flex-col grow">
+                    <span className={`font-bold text-on-surface text-sm transition-all ${checkedIngredients[i] ? "line-through text-on-surface-variant" : ""}`}>
+                      {name}
+                    </span>
+                    {recipe.ingredientMeasures[i] && (
+                      <span className="text-on-surface-variant text-xs">{recipe.ingredientMeasures[i]}</span>
+                    )}
                   </div>
-                  <span className="text-on-surface leading-relaxed">{ing}</span>
+                  <div className={`flex justify-center items-center rounded-md w-6 h-6 border-2 transition-all ${
+                    checkedIngredients[i] 
+                      ? "bg-primary border-primary" 
+                      : "bg-surface-container-lowest border-primary/20 group-active:scale-95"
+                  }`}>
+                    <Check 
+                      className={`text-white transition-all transform ${checkedIngredients[i] ? "scale-100" : "scale-0"}`} 
+                      size={14} 
+                      strokeWidth={3} 
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -162,4 +230,3 @@ const RecipeDetailPage: FC = () => {
 };
 
 export default RecipeDetailPage;
-

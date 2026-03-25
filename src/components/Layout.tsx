@@ -25,10 +25,11 @@ const Layout: FC<LayoutProps> = ({ children }) => {
         <div className="flex justify-between items-center mx-auto px-6 w-full max-w-7xl h-16">
           <div className="flex items-center gap-4">
             <button className="hover:opacity-80 active:scale-95 transition-opacity duration-200">
-              <Menu className="text-primary-container" size={24} />
+              <Menu className="text-white" size={24} />
             </button>
-            <Link to="/">
-              <h1 className="font-serif font-bold text-primary-container text-2xl italic tracking-tight">Earthen Kitchen</h1>
+            <Link to="/" className="flex items-center gap-2">
+              <img src="/logo.png" alt="Recipe Finder Logo" className="rounded-md w-12 h-12 object-contain" />
+              <h1 className="font-serif font-bold text-white text-2xl italic tracking-tight">Recipe Finder</h1>
             </Link>
           </div>
           <div className="flex items-center gap-4">

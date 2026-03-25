@@ -1,45 +1,64 @@
-import type { FC } from "react";
-import { Link } from "react-router-dom";
-import { Clock, ChefHat, Star, Bookmark } from "lucide-react";
-import { useRecipes } from "../hooks/useRecipes";
+import { type FC, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Clock, ChefHat, Star, Bookmark, Shuffle } from "lucide-react";
+import { useRecipes, useRandomMeal } from "../hooks/useRecipes";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorState from "../components/ErrorState";
 import EmptyState from "../components/EmptyState";
+import FilterBar from "../components/FilterBar";
 
 const HomePage: FC = () => {
   const { recipes, loading, error, search } = useRecipes();
+  const { fetchRandom } = useRandomMeal();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (recipes.length === 0 && !loading && !error) {
+      search("");
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleSurpriseMe = () => {
+    fetchRandom();
+    navigate("/recipe/random");
+  };
 
   return (
     <div className="mx-auto px-6 py-8 max-w-7xl">
-      {/* ── Hero: Featured Recipe ──────────────────────── */}
+      {/* ── Hero: Featured CTA ─────────────────────────── */}
       <section className="mt-2 mb-12">
         <div className="group relative shadow-black/20 shadow-2xl rounded-3xl w-full h-[400px] md:h-[500px] overflow-hidden">
           <img
-            alt="Margherita Pizza"
+            alt="Discover global cuisine"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            src="https://cdn.dummyjson.com/recipe-images/1.webp"
+            src="https://www.themealdb.com/images/media/meals/58oia61564916529.jpg"
           />
           <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-background/90 via-background/30 to-transparent p-8 md:p-12">
             <span className="text-tertiary-fixed mb-4 font-sans font-bold text-[10px] uppercase tracking-[0.2em]">
-              Recipe of the Day
+              Explore World Cuisines
             </span>
             <h2 className="drop-shadow-md mb-6 max-w-2xl font-serif text-white text-4xl md:text-6xl leading-tight">
-              Classic Margherita Pizza
+              What Will You Cook Today?
             </h2>
-            <div className="flex items-center gap-6">
-              <Link to="/recipe/1" className="hover:opacity-90 px-8 py-3 rounded-full font-sans font-bold text-white text-sm tracking-wide transition-opacity gradient-bg">
-                View Recipe
-              </Link>
-              <div className="flex items-center gap-2 drop-shadow-sm font-sans text-white/90 text-sm">
-                <Clock size={16} />
-                <span>35 Mins</span>
-              </div>
+            <div className="flex items-center gap-4">
+              <button
+                onClick={handleSurpriseMe}
+                className="flex items-center gap-2 hover:opacity-90 px-8 py-3 rounded-full font-sans font-bold text-white text-sm tracking-wide transition-opacity gradient-bg"
+              >
+                <Shuffle size={16} />
+                Surprise Me
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── States ─────────────────────────────────────── */}
+      {/* ── Filters ────────────────────────────────────── */}
+      <section className="mb-12">
+        <FilterBar />
+      </section>
+
+      {/* ── Recipes Feed ───────────────────────────────── */}
       <section className="mb-24">
         <div className="flex flex-col mb-8">
           <span className="font-sans font-bold text-[10px] text-on-surface-variant uppercase tracking-widest">
@@ -84,9 +103,21 @@ const HomePage: FC = () => {
                     </button>
                   </div>
                   <p className="mb-6 max-w-2xl font-sans text-on-surface-variant text-sm line-clamp-2 leading-relaxed">
-                    Discover this elegant {recipe.cuisine.toLowerCase()} classic, perfect for any fine dining experience. Made with {recipe.ingredients.slice(0, 2).join(" and ")}.
+                    {recipe.cuisine
+                      ? `Discover this elegant ${recipe.cuisine.toLowerCase()} classic${recipe.ingredients.length > 0 ? `, made with ${recipe.ingredients.slice(0, 2).join(" and ")}` : ""}.`
+                      : recipe.name}
                   </p>
-                  <div className="flex items-center gap-6 font-sans font-bold text-primary/60 text-xs">
+                  <div className="flex flex-wrap items-center gap-4 font-sans font-bold text-primary/60 text-xs">
+                    {recipe.mealType.length > 0 && (
+                      <span className="bg-surface-container-highest px-2.5 py-1 rounded-full text-[10px] text-primary uppercase tracking-widest">
+                        {recipe.mealType[0]}
+                      </span>
+                    )}
+                    {recipe.cuisine && (
+                      <span className="bg-surface-container-highest px-2.5 py-1 rounded-full text-[10px] text-primary uppercase tracking-widest">
+                        {recipe.cuisine}
+                      </span>
+                    )}
                     <div className="flex items-center gap-1.5 uppercase tracking-wide">
                       <Clock size={14} />
                       {recipe.prepTimeMinutes + recipe.cookTimeMinutes} MINS
@@ -97,7 +128,7 @@ const HomePage: FC = () => {
                     </div>
                     <div className="flex items-center gap-1.5 text-tertiary">
                       <Star size={14} className="fill-tertiary" />
-                      {recipe.rating.toFixed(1)} ({recipe.reviewCount})
+                      {recipe.rating.toFixed(1)}
                     </div>
                   </div>
                 </div>

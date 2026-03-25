@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 .storybook
+.env*
+storybook-static/
 
 # Editor directories and files
 .vscode/*

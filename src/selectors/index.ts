@@ -37,3 +37,30 @@ export const selectSelectedLoading = createSelector(
   selectRecipeSlice,
   (slice) => slice.selectedLoading,
 );
+
+// ── Taxonomy selectors ─────────────────────────────────
+
+export const selectCategories = createSelector(
+  selectRecipeSlice,
+  (slice) => slice.categories,
+);
+
+export const selectAreas = createSelector(
+  selectRecipeSlice,
+  (slice) => slice.areas,
+);
+
+export const selectIngredientsList = createSelector(
+  selectRecipeSlice,
+  (slice) => slice.ingredientsList,
+);
+
+export const selectTaxonomyLoading = createSelector(
+  selectRecipeSlice,
+  (slice) => slice.taxonomyLoading,
+);
+
+export const selectActiveFilters = createSelector(
+  selectRecipeSlice,
+  (slice) => slice.activeFilters,
+);

@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.4s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -642,7 +642,7 @@
             </div>
             <pre><code>Component: src\components\EmptyState.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>message?: string = &#39;Search for your favorite recipes above!&#39;</code></pre>
+            <pre><code>message?: string = &quot;Search our private gallery for your favorites.&quot;</code></pre>
           </div>
         </div>
     
@@ -730,7 +730,7 @@
             </div>
             <pre><code>Component: src\components\ErrorState.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>message?: string = &#39;Something went wrong. Please try again.&#39;
+            <pre><code>message?: string = &quot;An unexpected error occurred during curation.&quot;
 
 onRetry?: () =&gt; void</code></pre>
           </div>
@@ -912,7 +912,7 @@ import { MemoryRouter } from "react-router-dom";</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>message?: string
 
-size?: &#39;sm&#39; | &#39;md&#39; | &#39;lg&#39; = &#39;md&#39;</code></pre>
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &quot;md&quot;</code></pre>
           </div>
         </div>
     
@@ -1039,35 +1039,35 @@ import { RecipeCard } from "recipe-finder";</code></pre>
     index={0}
     recipe={{
       id: 1,
-      name: &#39;Classic Margherita Pizza&#39;,
+      name: &quot;Classic Margherita Pizza&quot;,
       ingredients: [
-        &#39;Pizza dough&#39;,
-        &#39;Tomato sauce&#39;,
-        &#39;Fresh mozzarella cheese&#39;,
-        &#39;Fresh basil leaves&#39;,
-        &#39;Olive oil&#39;,
-        &#39;Salt and pepper to taste&#39;,
+        &quot;Pizza dough&quot;,
+        &quot;Tomato sauce&quot;,
+        &quot;Fresh mozzarella cheese&quot;,
+        &quot;Fresh basil leaves&quot;,
+        &quot;Olive oil&quot;,
+        &quot;Salt and pepper to taste&quot;,
       ],
       instructions: [
-        &#39;Preheat the oven to 475°F (245°C).&#39;,
-        &#39;Roll out the pizza dough and spread tomato sauce evenly.&#39;,
-        &#39;Top with slices of fresh mozzarella and fresh basil leaves.&#39;,
-        &#39;Drizzle with olive oil and season with salt and pepper.&#39;,
-        &#39;Bake for 12-15 minutes or until golden brown.&#39;,
-        &#39;Slice and serve hot.&#39;,
+        &quot;Preheat the oven to 475°F (245°C).&quot;,
+        &quot;Roll out the pizza dough and spread tomato sauce evenly.&quot;,
+        &quot;Top with slices of fresh mozzarella and fresh basil leaves.&quot;,
+        &quot;Drizzle with olive oil and season with salt and pepper.&quot;,
+        &quot;Bake for 12-15 minutes or until golden brown.&quot;,
+        &quot;Slice and serve hot.&quot;,
       ],
       prepTimeMinutes: 20,
       cookTimeMinutes: 15,
       servings: 4,
-      difficulty: &#39;Easy&#39;,
-      cuisine: &#39;Italian&#39;,
+      difficulty: &quot;Easy&quot;,
+      cuisine: &quot;Italian&quot;,
       caloriesPerServing: 300,
-      tags: [&#39;Pizza&#39;, &#39;Italian&#39;],
+      tags: [&quot;Pizza&quot;, &quot;Italian&quot;],
       userId: 45,
-      image: &#39;https://cdn.dummyjson.com/recipe-images/1.webp&#39;,
+      image: &quot;https://cdn.dummyjson.com/recipe-images/1.webp&quot;,
       rating: 4.6,
       reviewCount: 3,
-      mealType: [&#39;Dinner&#39;],
+      mealType: [&quot;Dinner&quot;],
     }} /&gt;;</code></pre>
             </div>
         </div>
@@ -1124,7 +1124,7 @@ import { RecipeCard } from "recipe-finder";</code></pre>
             </div>
             <pre><code>Component: src\components\SearchForm.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>initialQuery?: string = &#39;&#39;
+            <pre><code>initialQuery?: string = &quot;&quot;
 
 loading?: boolean = false
 
