@@ -1,7 +1,7 @@
-import type { FC } from 'react';
-import { useFormik } from 'formik';
-import * as Yup from 'yup';
-import { Search, X } from 'lucide-react';
+import type { FC } from "react";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { Search, X } from "lucide-react";
 
 interface SearchFormProps {
   onSearch: (query: string) => void;
@@ -13,14 +13,14 @@ interface SearchFormProps {
 const validationSchema = Yup.object({
   query: Yup.string()
     .trim()
-    .min(2, 'Enter at least 2 characters')
-    .required('Please enter a recipe name'),
+    .min(2, "Enter at least 2 characters")
+    .required("Please enter a recipe name"),
 });
 
 const SearchForm: FC<SearchFormProps> = ({
   onSearch,
   onClear,
-  initialQuery = '',
+  initialQuery = "",
   loading = false,
 }) => {
   const formik = useFormik({
@@ -32,33 +32,34 @@ const SearchForm: FC<SearchFormProps> = ({
 
   return (
     <form onSubmit={formik.handleSubmit} className="w-full" noValidate>
-      <div className="relative flex items-center gap-2">
+      <div className="relative flex flex-col sm:flex-row items-center gap-4">
         {/* Input */}
-        <div className="relative flex-1">
+        <div className="relative flex-1 w-full">
           <Search
             size={20}
-            className="top-1/2 left-4 absolute text-muted-teal -translate-y-1/2"
+            className="top-1/2 left-4 pl-1 absolute text-outline -translate-y-1/2"
           />
           <input
             id="search-input"
             type="text"
-            placeholder='Search recipes — e.g. "pasta", "chicken curry"...'
+            placeholder='Search delicate flavors, e.g. "truffle pasta"...'
             autoComplete="off"
-            {...formik.getFieldProps('query')}
-            className={`w-full rounded-xl border-2 bg-white/90 py-3 pr-10 pl-11 text-dark-teal shadow-sm outline-none transition placeholder:text-muted-teal/60 focus:bg-white focus:shadow-md ${formik.touched.query && formik.errors.query
-                ? 'border-red-400 focus:border-red-500'
-                : 'border-muted-teal/40 focus:border-cerulean'
-              }`}
+            {...formik.getFieldProps("query")}
+            className={`w-full rounded-sm border bg-surface-container-lowest py-4 pr-10 pl-14 text-on-surface outline-none transition-all placeholder:text-outline-variant focus:shadow-[0_0_15px_rgba(233,193,118,0.15)] ${
+              formik.touched.query && formik.errors.query
+                ? "border-error focus:border-error"
+                : "border-outline-variant/30 focus:border-primary/50"
+            }`}
           />
           {formik.values.query && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => {
-                formik.setFieldValue('query', '');
+                formik.setFieldValue("query", "");
                 onClear?.();
               }}
-              className="top-1/2 right-3 absolute text-muted-teal hover:text-dark-teal transition -translate-y-1/2"
+              className="top-1/2 right-4 absolute text-outline hover:text-primary transition -translate-y-1/2"
             >
               <X size={18} />
             </button>
@@ -70,20 +71,22 @@ const SearchForm: FC<SearchFormProps> = ({
           id="search-button"
           type="submit"
           disabled={loading}
-          className="flex items-center gap-2 bg-cerulean hover:bg-dark-teal disabled:opacity-50 shadow px-6 py-3 rounded-xl font-semibold text-white transition"
+          className="flex items-center justify-center gap-2 gradient-bg hover:opacity-90 disabled:opacity-50 px-8 py-4 rounded-sm font-sans font-semibold text-on-primary uppercase tracking-wider text-sm w-full sm:w-auto transition-opacity"
         >
           {loading ? (
-            <span className="inline-block border-2 border-white/30 border-t-white rounded-full w-5 h-5 animate-spin" />
+            <span className="inline-block border-2 border-on-primary/30 border-t-on-primary rounded-full w-5 h-5 animate-spin" />
           ) : (
             <Search size={18} />
           )}
-          Search
+          Find Recipe
         </button>
       </div>
 
       {/* Validation error */}
       {formik.touched.query && formik.errors.query && (
-        <p className="mt-2 pl-2 text-red-500 text-sm">{formik.errors.query}</p>
+        <p className="mt-3 text-error text-sm text-left font-sans">
+          {formik.errors.query}
+        </p>
       )}
     </form>
   );

@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import SearchForm from './SearchForm';
-import { fn } from 'storybook/test';
+import type { Meta, StoryObj } from "@storybook/react";
+import SearchForm from "./SearchForm";
+import { fn } from "storybook/test";
 
 const meta: Meta<typeof SearchForm> = {
-  title: 'Components/SearchForm',
+  title: "Components/SearchForm",
   component: SearchForm,
 };
 
@@ -14,7 +14,7 @@ export const Default: Story = {
   args: {
     onSearch: fn(),
     onClear: fn(),
-    initialQuery: '',
+    initialQuery: "",
     loading: false,
   },
 };
@@ -23,7 +23,7 @@ export const WithInitialQuery: Story = {
   args: {
     onSearch: fn(),
     onClear: fn(),
-    initialQuery: 'pasta',
+    initialQuery: "pasta",
     loading: false,
   },
 };
@@ -31,7 +31,7 @@ export const WithInitialQuery: Story = {
 export const Loading: Story = {
   args: {
     onSearch: fn(),
-    initialQuery: 'chicken',
+    initialQuery: "chicken",
     loading: true,
   },
 };

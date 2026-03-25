@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useCallback } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import {
   selectRecipes,
   selectRecipesLoading,
@@ -8,12 +8,12 @@ import {
   selectTotal,
   selectSelectedRecipe,
   selectSelectedLoading,
-} from '../selectors';
+} from "../selectors";
 import {
   fetchRecipesRequest,
   fetchRecipeByIdRequest,
   clearRecipes,
-} from '../actions';
+} from "../actions";
 
 export function useRecipes() {
   const dispatch = useDispatch();
@@ -28,10 +28,7 @@ export function useRecipes() {
     [dispatch],
   );
 
-  const clear = useCallback(
-    () => dispatch(clearRecipes()),
-    [dispatch],
-  );
+  const clear = useCallback(() => dispatch(clearRecipes()), [dispatch]);
 
   return { recipes, loading, error, searchQuery, total, search, clear };
 }

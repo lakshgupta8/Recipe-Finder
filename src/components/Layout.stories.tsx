@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import Layout from './Layout';
-import { MemoryRouter } from 'react-router-dom';
+import type { Meta, StoryObj } from "@storybook/react";
+import Layout from "./Layout";
+import { MemoryRouter } from "react-router-dom";
 
 const meta: Meta<typeof Layout> = {
-  title: 'Components/Layout',
+  title: "Components/Layout",
   component: Layout,
   decorators: [
     (Story) => (

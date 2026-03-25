@@ -1,14 +1,14 @@
-import type { Recipe } from '../types';
+import type { Recipe } from "../types";
 
 // ── Action Type Constants ──────────────────────────────────────
 
-export const FETCH_RECIPES_REQUEST = 'FETCH_RECIPES_REQUEST' as const;
-export const FETCH_RECIPES_SUCCESS = 'FETCH_RECIPES_SUCCESS' as const;
-export const FETCH_RECIPES_FAILURE = 'FETCH_RECIPES_FAILURE' as const;
-export const FETCH_RECIPE_BY_ID_REQUEST = 'FETCH_RECIPE_BY_ID_REQUEST' as const;
-export const FETCH_RECIPE_BY_ID_SUCCESS = 'FETCH_RECIPE_BY_ID_SUCCESS' as const;
-export const FETCH_RECIPE_BY_ID_FAILURE = 'FETCH_RECIPE_BY_ID_FAILURE' as const;
-export const CLEAR_RECIPES = 'CLEAR_RECIPES' as const;
+export const FETCH_RECIPES_REQUEST = "FETCH_RECIPES_REQUEST" as const;
+export const FETCH_RECIPES_SUCCESS = "FETCH_RECIPES_SUCCESS" as const;
+export const FETCH_RECIPES_FAILURE = "FETCH_RECIPES_FAILURE" as const;
+export const FETCH_RECIPE_BY_ID_REQUEST = "FETCH_RECIPE_BY_ID_REQUEST" as const;
+export const FETCH_RECIPE_BY_ID_SUCCESS = "FETCH_RECIPE_BY_ID_SUCCESS" as const;
+export const FETCH_RECIPE_BY_ID_FAILURE = "FETCH_RECIPE_BY_ID_FAILURE" as const;
+export const CLEAR_RECIPES = "CLEAR_RECIPES" as const;
 
 // ── Action Interfaces ──────────────────────────────────────────
 
@@ -57,7 +57,9 @@ export type RecipeAction =
 
 // ── Action Creators ────────────────────────────────────────────
 
-export const fetchRecipesRequest = (query: string): FetchRecipesRequestAction => ({
+export const fetchRecipesRequest = (
+  query: string,
+): FetchRecipesRequestAction => ({
   type: FETCH_RECIPES_REQUEST,
   payload: query,
 });
@@ -70,22 +72,30 @@ export const fetchRecipesSuccess = (
   payload: { recipes, total },
 });
 
-export const fetchRecipesFailure = (error: string): FetchRecipesFailureAction => ({
+export const fetchRecipesFailure = (
+  error: string,
+): FetchRecipesFailureAction => ({
   type: FETCH_RECIPES_FAILURE,
   payload: error,
 });
 
-export const fetchRecipeByIdRequest = (id: number): FetchRecipeByIdRequestAction => ({
+export const fetchRecipeByIdRequest = (
+  id: number,
+): FetchRecipeByIdRequestAction => ({
   type: FETCH_RECIPE_BY_ID_REQUEST,
   payload: id,
 });
 
-export const fetchRecipeByIdSuccess = (recipe: Recipe): FetchRecipeByIdSuccessAction => ({
+export const fetchRecipeByIdSuccess = (
+  recipe: Recipe,
+): FetchRecipeByIdSuccessAction => ({
   type: FETCH_RECIPE_BY_ID_SUCCESS,
   payload: recipe,
 });
 
-export const fetchRecipeByIdFailure = (error: string): FetchRecipeByIdFailureAction => ({
+export const fetchRecipeByIdFailure = (
+  error: string,
+): FetchRecipeByIdFailureAction => ({
   type: FETCH_RECIPE_BY_ID_FAILURE,
   payload: error,
 });

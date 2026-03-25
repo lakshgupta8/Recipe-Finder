@@ -1,6 +1,6 @@
-import type { FC } from 'react';
-import { motion } from 'framer-motion';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import type { FC } from "react";
+import { motion } from "framer-motion";
+import { AlertCircle, RefreshCw } from "lucide-react";
 
 interface ErrorStateProps {
   message?: string;
@@ -8,31 +8,32 @@ interface ErrorStateProps {
 }
 
 const ErrorState: FC<ErrorStateProps> = ({
-  message = 'Something went wrong. Please try again.',
+  message = "An unexpected error occurred during curation.",
   onRetry,
 }) => (
   <motion.div
     initial={{ opacity: 0, scale: 0.95 }}
     animate={{ opacity: 1, scale: 1 }}
-    className="flex flex-col items-center gap-4 py-20 text-center"
+    className="flex flex-col items-center gap-6 py-24 text-center"
   >
-    <img
-      src="https://cdn.jsdelivr.net/npm/@undraw/illustrations@1.0.0/svg/warning.svg"
-      alt="Error illustration"
-      className="opacity-60 w-32 h-32"
-      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-    />
-    <div className="flex items-center gap-2 text-red-500">
-      <AlertTriangle size={20} />
-      <p className="font-medium text-lg">{message}</p>
+    <div className="p-6 rounded-full bg-surface-container-low border border-error/20 text-error/80">
+      <AlertCircle size={48} strokeWidth={1} />
+    </div>
+    <div className="flex flex-col items-center gap-2">
+      <p className="font-serif text-error text-2xl tracking-tighter">
+        Curation Unavailable
+      </p>
+      <p className="font-sans text-on-surface-variant font-light max-w-md">
+        {message}
+      </p>
     </div>
     {onRetry && (
       <button
         onClick={onRetry}
-        className="inline-flex items-center gap-2 bg-cerulean hover:bg-dark-teal shadow px-5 py-2 rounded-xl font-semibold text-white transition"
+        className="inline-flex items-center gap-2 border border-outline-variant hover:border-primary px-6 py-3 mt-4 text-on-surface hover:text-primary transition-colors uppercase tracking-widest text-xs font-sans font-semibold rounded-sm"
       >
-        <RefreshCw size={16} />
-        Retry
+        <RefreshCw size={14} />
+        Attempt Recovery
       </button>
     )}
   </motion.div>

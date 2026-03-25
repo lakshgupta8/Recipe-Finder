@@ -1,17 +1,9 @@
-import { type FC, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  ChefHat,
-  Clock,
-  Flame,
-  Star,
-  UtensilsCrossed,
-  Users,
-} from 'lucide-react';
-import { useRecipeDetail } from '../hooks/useRecipes';
-import LoadingSpinner from '../components/LoadingSpinner';
+import { type FC, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowLeft, Clock, Star, Users, ChefHat, Check } from "lucide-react";
+import { useRecipeDetail } from "../hooks/useRecipes";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const RecipeDetailPage: FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -25,21 +17,21 @@ const RecipeDetailPage: FC = () => {
   }, [recipeId, fetchById]);
 
   if (loading) {
-    return <LoadingSpinner message="Loading recipe..." />;
+    return <LoadingSpinner message="Curating your view..." />;
   }
 
   if (error || !recipe) {
     return (
       <div className="py-20 text-center">
-        <p className="text-muted-teal text-lg">
-          {error || 'Recipe not found. Please search for recipes first.'}
+        <p className="font-sans text-on-surface-variant text-lg">
+          {error || "Recipe not found. Please search for recipes first."}
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-1 mt-4 font-semibold text-cerulean hover:text-dark-teal transition"
+          className="inline-flex items-center gap-2 hover:opacity-80 mt-4 font-sans font-bold text-primary decoration-primary/30 underline transition"
         >
           <ArrowLeft size={16} />
-          Back to search
+          Return to Selection
         </Link>
       </div>
     );
@@ -51,156 +43,123 @@ const RecipeDetailPage: FC = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      {/* ── Back nav ──────────────────────────────────── */}
-      <Link
-        to="/"
-        className="inline-flex items-center gap-1 mb-6 font-medium text-cerulean hover:text-dark-teal text-sm transition"
-      >
-        <ArrowLeft size={15} />
-        Back to results
-      </Link>
-
       {/* ── Hero Image ────────────────────────────────── */}
-      <div className="relative mb-8 rounded-2xl overflow-hidden h-64 md:h-80">
+      <section className="relative w-full h-[530px] md:h-[663px] overflow-hidden">
         <img
           src={recipe.image}
           alt={recipe.name}
-          className="h-full w-full object-cover"
+          className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6">
-          <div className="flex items-center gap-2 mb-2 text-celadon">
-            <ChefHat size={20} />
-            <span className="font-semibold text-xs uppercase tracking-wider">
-              {recipe.cuisine} · {recipe.difficulty}
+        <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent"></div>
+        <Link
+          to="/"
+          className="inline-flex top-6 left-6 absolute items-center gap-2 hover:opacity-80 drop-shadow-md font-sans font-bold text-white transition"
+        >
+          <ArrowLeft size={20} />
+          Back to Selection
+        </Link>
+      </section>
+
+      {/* ── Content Canvas ────────────────────────────── */}
+      <article className="z-10 relative mx-auto -mt-32 mb-20 px-6 max-w-4xl">
+
+        {/* Header Card */}
+        <div className="bg-surface-container-lowest shadow-black/20 shadow-xl p-8 md:p-12 rounded-3xl">
+          <div className="flex flex-wrap gap-2 mb-6">
+            <span className="bg-surface-container-highest px-3 py-1 rounded-full font-bold text-[10px] text-primary uppercase tracking-widest">{recipe.cuisine}</span>
+            <span className="bg-surface-container-highest px-3 py-1 rounded-full font-bold text-[10px] text-primary uppercase tracking-widest">{recipe.mealType.join(', ')}</span>
+          </div>
+          <h2 className="mb-4 font-serif font-bold text-primary text-4xl md:text-6xl leading-tight">{recipe.name}</h2>
+          <div className="flex items-center gap-4 mb-8">
+            <div className="flex text-primary">
+              <Star size={18} className="fill-primary" />
+            </div>
+            <span className="drop-shadow-sm font-medium text-on-surface-variant text-sm">
+              {recipe.rating.toFixed(1)} ({recipe.reviewCount} Reviews)
             </span>
           </div>
-          <h1 className="font-extrabold text-white text-3xl md:text-4xl">
-            {recipe.name}
-          </h1>
-        </div>
-      </div>
 
-      {/* ── Meta Stats ────────────────────────────────── */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
-        {[
-          { icon: Clock, label: 'Prep', value: `${recipe.prepTimeMinutes} min` },
-          { icon: Clock, label: 'Cook', value: `${recipe.cookTimeMinutes} min` },
-          { icon: Users, label: 'Servings', value: String(recipe.servings) },
-          { icon: Flame, label: 'Cal/Serving', value: String(recipe.caloriesPerServing) },
-          { icon: Star, label: 'Rating', value: `${recipe.rating.toFixed(1)} (${recipe.reviewCount})` },
-        ].map(({ icon: Icon, label, value }) => (
-          <div
-            key={label}
-            className="flex flex-col items-center gap-1 bg-white shadow-sm p-4 border border-muted-teal/20 rounded-xl"
-          >
-            <Icon size={20} className="text-cerulean" />
-            <span className="font-medium text-dark-teal text-sm">{value}</span>
-            <span className="text-muted-teal text-xs">{label}</span>
+          {/* Metadata Row */}
+          <div className="gap-6 grid grid-cols-2 md:grid-cols-4 py-8 border-y border-outline-variant/10">
+            <div className="flex flex-col gap-1">
+              <span className="font-bold text-[10px] text-on-surface-variant uppercase tracking-widest">Prep Time</span>
+              <div className="flex items-center gap-2 text-primary">
+                <Clock size={20} />
+                <span className="font-bold text-lg">{recipe.prepTimeMinutes} min</span>
+              </div>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-bold text-[10px] text-on-surface-variant uppercase tracking-widest">Cook Time</span>
+              <div className="flex items-center gap-2 text-primary">
+                <ChefHat size={20} />
+                <span className="font-bold text-lg">{recipe.cookTimeMinutes} min</span>
+              </div>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-bold text-[10px] text-on-surface-variant uppercase tracking-widest">Servings</span>
+              <div className="flex items-center gap-2 text-primary">
+                <Users size={20} />
+                <span className="font-bold text-lg">{recipe.servings} pp</span>
+              </div>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-bold text-[10px] text-on-surface-variant uppercase tracking-widest">Calories</span>
+              <div className="flex items-center gap-2 text-primary">
+                <span className="font-bold text-lg">{recipe.caloriesPerServing}</span>
+              </div>
+            </div>
           </div>
-        ))}
-      </div>
+        </div>
 
-      {/* ── Tags ──────────────────────────────────────── */}
-      <div className="flex flex-wrap gap-2 mb-8">
-        {recipe.tags.map((tag) => (
-          <span
-            key={tag}
-            className="bg-cerulean/10 px-3 py-1 rounded-full font-medium text-cerulean text-xs"
-          >
-            {tag}
-          </span>
-        ))}
-        {recipe.mealType.map((meal) => (
-          <span
-            key={meal}
-            className="bg-celadon/30 px-3 py-1 rounded-full font-medium text-dark-teal text-xs"
-          >
-            {meal}
-          </span>
-        ))}
-      </div>
+        {/* Asymmetric Grid Content */}
+        <div className="gap-12 grid grid-cols-1 lg:grid-cols-12 mt-16">
 
-      <div className="gap-8 grid lg:grid-cols-3">
-        {/* ── Left: Content ───────────────────────────── */}
-        <div className="space-y-6 lg:col-span-2">
-          {/* Ingredients */}
-          <div className="bg-white shadow-sm p-6 border border-muted-teal/20 rounded-2xl">
-            <h2 className="flex items-center gap-2 mb-4 font-bold text-dark-teal text-xl">
-              <UtensilsCrossed size={20} className="text-cerulean" />
+          {/* Ingredients: Left Column */}
+          <section className="lg:col-span-5">
+            <h3 className="flex items-center gap-3 mb-8 font-serif font-bold text-primary text-2xl">
               Ingredients
-            </h2>
-            <ul className="space-y-2">
+              <span className="bg-outline-variant/20 h-px grow"></span>
+            </h3>
+            <ul className="space-y-4">
               {recipe.ingredients.map((ing, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-2 text-dark-teal/80"
-                >
-                  <span className="bg-celadon mt-1.5 rounded-full w-2 h-2 shrink-0" />
-                  {ing}
+                <li key={i} className="group flex items-center gap-4 bg-surface-container-low hover:bg-surface-container-highest p-4 rounded-xl transition-colors cursor-pointer">
+                  <div className="flex justify-center items-center bg-surface-container-lowest border-2 border-primary/20 rounded-md w-6 h-6 group-active:scale-90 transition-transform">
+                    <Check className="text-primary text-sm scale-0 group-hover:scale-100 transition-transform" size={14} />
+                  </div>
+                  <span className="text-on-surface leading-relaxed">{ing}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
 
-          {/* Instructions */}
-          <div className="bg-white shadow-sm p-6 border border-muted-teal/20 rounded-2xl">
-            <h2 className="mb-4 font-bold text-dark-teal text-xl">
+          {/* Instructions: Right Column */}
+          <section className="lg:col-span-7">
+            <h3 className="flex items-center gap-3 mb-8 font-serif font-bold text-primary text-2xl">
               Instructions
-            </h2>
-            <ol className="space-y-4 list-none">
+              <span className="bg-outline-variant/20 h-px grow"></span>
+            </h3>
+            <div className="space-y-12">
               {recipe.instructions.map((step, i) => (
-                <li key={i} className="flex gap-3 text-dark-teal/80">
-                  <span className="flex-shrink-0 flex items-center justify-center bg-cerulean rounded-full w-7 h-7 font-bold text-white text-sm">
-                    {i + 1}
+                <div key={i} className="flex gap-6">
+                  <span className="font-serif font-black text-surface-container-highest text-4xl italic shrink-0">
+                    {(i + 1).toString().padStart(2, "0")}
                   </span>
-                  <p className="pt-0.5 leading-relaxed">{step}</p>
-                </li>
+                  <div>
+                    <h4 className="mb-2 font-bold text-primary text-lg">Step {i + 1}</h4>
+                    <p className="text-on-surface-variant leading-relaxed">
+                      {step}
+                    </p>
+                  </div>
+                </div>
               ))}
-            </ol>
-          </div>
-        </div>
+            </div>
+          </section>
 
-        {/* ── Right: Quick Info ────────────────────────── */}
-        <aside className="space-y-4">
-          <div className="bg-white shadow-sm p-6 border border-muted-teal/20 rounded-2xl">
-            <h3 className="mb-3 font-bold text-dark-teal text-lg">Quick Info</h3>
-            <dl className="space-y-3 text-sm">
-              <div className="flex justify-between">
-                <dt className="text-muted-teal">Cuisine</dt>
-                <dd className="font-medium text-dark-teal">{recipe.cuisine}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-muted-teal">Difficulty</dt>
-                <dd className="font-medium text-dark-teal">{recipe.difficulty}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-muted-teal">Total Time</dt>
-                <dd className="font-medium text-dark-teal">
-                  {recipe.prepTimeMinutes + recipe.cookTimeMinutes} min
-                </dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-muted-teal">Servings</dt>
-                <dd className="font-medium text-dark-teal">{recipe.servings}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-muted-teal">Calories</dt>
-                <dd className="font-medium text-dark-teal">{recipe.caloriesPerServing}/serving</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-muted-teal">Rating</dt>
-                <dd className="flex items-center gap-1 font-medium text-dark-teal">
-                  <Star size={14} className="fill-yellow-400 text-yellow-400" />
-                  {recipe.rating.toFixed(1)} ({recipe.reviewCount} reviews)
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </aside>
-      </div>
+        </div>
+      </article>
     </motion.div>
   );
 };
 
 export default RecipeDetailPage;
+

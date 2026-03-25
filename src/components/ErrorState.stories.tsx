@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import ErrorState from './ErrorState';
-import { fn } from 'storybook/test';
+import type { Meta, StoryObj } from "@storybook/react";
+import ErrorState from "./ErrorState";
+import { fn } from "storybook/test";
 
 const meta: Meta<typeof ErrorState> = {
-  title: 'Components/ErrorState',
+  title: "Components/ErrorState",
   component: ErrorState,
 };
 
@@ -18,13 +18,13 @@ export const Default: Story = {
 
 export const CustomMessage: Story = {
   args: {
-    message: 'Network connection lost.',
+    message: "Network connection lost.",
     onRetry: fn(),
   },
 };
 
 export const WithoutRetry: Story = {
   args: {
-    message: 'API key is invalid.',
+    message: "API key is invalid.",
   },
 };

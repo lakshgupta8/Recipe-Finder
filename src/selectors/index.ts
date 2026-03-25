@@ -1,5 +1,5 @@
-import { createSelector } from 'reselect';
-import type { RootState } from '../types';
+import { createSelector } from "reselect";
+import type { RootState } from "../types";
 
 const selectRecipeSlice = (state: RootState) => state.recipes;
 

@@ -1,5 +1,5 @@
-import { produce } from 'immer';
-import type { RecipeState } from '../types';
+import { produce } from "immer";
+import type { RecipeState } from "../types";
 import {
   FETCH_RECIPES_REQUEST,
   FETCH_RECIPES_SUCCESS,
@@ -9,7 +9,7 @@ import {
   FETCH_RECIPE_BY_ID_FAILURE,
   CLEAR_RECIPES,
   type RecipeAction,
-} from '../actions';
+} from "../actions";
 
 const initialState: RecipeState = {
   loading: false,
@@ -17,7 +17,7 @@ const initialState: RecipeState = {
   recipes: [],
   selectedRecipe: null,
   selectedLoading: false,
-  searchQuery: '',
+  searchQuery: "",
   total: 0,
 };
 
@@ -58,7 +58,7 @@ const recipeReducer = (
         draft.loading = false;
         draft.error = null;
         draft.recipes = [];
-        draft.searchQuery = '';
+        draft.searchQuery = "";
         draft.total = 0;
         break;
     }
